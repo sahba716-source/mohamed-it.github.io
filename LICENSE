@@ -1,21 +1,82 @@
-MIT License
-
-Copyright (c) 2026 sahba716-source
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed IT Portfolio</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background: #f4f4f4; color: #333; line-height:1.6; }
+a { text-decoration:none; color: inherit; }
+header { background: linear-gradient(90deg,#007bff,#ff6600); color:white; padding:20px 10px; text-align:center; }
+header h1 { font-size:2.5rem; margin-bottom:5px; }
+nav ul { list-style:none; display:flex; justify-content:center; flex-wrap:wrap; }
+nav ul li { margin:0 15px; }
+nav ul li a { color:white; font-weight:bold; transition:0.3s; }
+nav ul li a:hover { text-decoration:underline; }
+main { max-width:1000px; margin:20px auto; padding:0 10px; }
+section { margin-bottom:50px; background:white; padding:20px; border-radius:10px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+section h2 { margin-bottom:15px; color:#007bff; }
+.projects { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap:20px; }
+.project { background:#f0f0f0; padding:15px; border-radius:8px; transition:0.3s; }
+.project:hover { background:#007bff; color:white; }
+.skills { display:flex; flex-wrap:wrap; gap:10px; }
+.skill { background:#007bff; color:white; padding:8px 15px; border-radius:20px; font-size:0.9rem; }
+form { display:flex; flex-direction:column; gap:10px; }
+input, textarea { padding:10px; border-radius:5px; border:1px solid #ccc; width:100%; }
+button { padding:10px; border:none; border-radius:5px; background:#007bff; color:white; font-weight:bold; cursor:pointer; transition:0.3s; }
+button:hover { background:#ff6600; }
+footer { text-align:center; padding:15px; background:#333; color:white; }
+@media(max-width:600px){ nav ul { flex-direction:column; } nav ul li { margin:10px 0; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Mohamed IT</h1>
+<nav>
+<ul>
+<li><a href="#about">عنّي</a></li>
+<li><a href="#projects">مشاريعي</a></li>
+<li><a href="#skills">المهارات</a></li>
+<li><a href="#contact">اتصل بي</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<section id="about">
+<h2>عنّي</h2>
+<p>أنا طالب تقنية معلومات وأتعلم تطوير الويب. أحب تعلم HTML، CSS، و JavaScript وأطور مهاراتي باستمرار.</p>
+</section>
+<section id="projects">
+<h2>مشاريعي</h2>
+<div class="projects">
+<div class="project"><h3>موقع تعليمي</h3><p>مشروع HTML + CSS لتعليم أساسيات البرمجة.</p></div>
+<div class="project"><h3>مدونة تقنية</h3><p>موقع يضم مقالات تقنية ومصادر تعلم.</p></div>
+<div class="project"><h3>Portfolio شخصي</h3><p>موقع يعرض المهارات والمشاريع الخاصة بي.</p></div>
+</div>
+</section>
+<section id="skills">
+<h2>المهارات</h2>
+<div class="skills">
+<div class="skill">HTML</div>
+<div class="skill">CSS</div>
+<div class="skill">JavaScript</div>
+<div class="skill">Git & GitHub</div>
+<div class="skill">Responsive Design</div>
+</div>
+</section>
+<section id="contact">
+<h2>اتصل بي</h2>
+<form>
+<input type="text" placeholder="الاسم" required>
+<input type="email" placeholder="البريد الإلكتروني" required>
+<textarea placeholder="رسالتك" rows="5" required></textarea>
+<button type="submit">إرسال</button>
+</form>
+</section>
+</main>
+<footer>
+<p>© 2026 Mohamed IT - جميع الحقوق محفوظة</p>
+</footer>
+</body>
+</html>
