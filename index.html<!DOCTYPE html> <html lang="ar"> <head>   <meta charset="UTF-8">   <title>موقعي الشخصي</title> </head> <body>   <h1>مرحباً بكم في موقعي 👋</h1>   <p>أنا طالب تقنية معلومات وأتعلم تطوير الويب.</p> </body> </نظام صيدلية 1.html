@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>نظام صيدلية احترافي - واجهة حديثة</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+<h1 class="text-3xl font-bold text-center py-6 text-green-700">نظام صيدلية احترافي</h1>
+
+<div class="container mx-auto grid md:grid-cols-2 gap-6 px-4">
+
+  <!-- إدارة الأدوية -->
+  <div class="bg-white p-6 rounded-xl shadow-lg">
+    <h2 class="text-xl font-bold mb-4 text-blue-600">إدارة الأدوية</h2>
+
+    <input type="text" id="med-search" placeholder="ابحث عن دواء..." class="border p-2 w-full mb-3 rounded" onkeyup="filterMedicines()">
+    <input type="text" id="med-name" placeholder="اسم الدواء" class="border p-2 w-full mb-2 rounded">
+    <input type="number" id="med-price" placeholder="السعر" class="border p-2 w-full mb-2 rounded">
+    <input type="number" id="med-qty" placeholder="الكمية" class="border p-2 w-full mb-2 rounded">
+    <input type="date" id="med-exp" placeholder="تاريخ الصلاحية" class="border p-2 w-full mb-2 rounded">
+    <button onclick="addOrUpdateMedicine()" class="bg-green-600 hover:bg-green-700 text-white p-2 rounded w-full mb-4">إضافة / تعديل الدواء</button>
+
+    <h3 class="text-lg font-semibold mb-2 text-gray-700">قائمة الأدوية</h3>
+    <div class="overflow-x-auto">
+      <table class="min-w-full border-collapse">
+        <thead>
+          <tr class="bg-blue-100">
+            <th class="border p-2">الاسم</th>
+            <th class="border p-2">السعر</th>
+            <th class="border p-2">الكمية</th>
+            <th class="border p-2">تاريخ الصلاحية</th>
+            <th class="border p-2">إجراء</th>
+          </tr>
+        </thead>
+        <tbody id="med-table" class="text-center"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- البيع والفواتير -->
+  <div class="bg-white p-6 rounded-xl shadow-lg">
+    <h2 class="text-xl font-bold mb-4 text-green-600">بيع دواء</h2>
+    <select id="sell-select" class="border p-2 w-full mb-2 rounded"></select>
+    <input type="number" id="sell-qty" placeholder="الكمية" class="border p-2 w-full mb-2 rounded">
+    <button onclick="sellMedicine()" class="bg-green-600 hover:bg-green-700 text-white p-2 rounded w-full mb-4">بيع</button>
+
+    <h3 class="text-lg font-semibold mb-2 text-gray-700">الفاتورة</h3>
+    <div class="overflow-x-auto">
+      <table class="min-w-full border-collapse">
+        <thead>
+          <tr class="bg-green-100">
+            <th class="border p-2">الدواء</th>
+            <th class="border p-2">السعر</th>
+            <th class="border p-2">الكمية</th>
+            <th class="border p-2">المجموع</th>
+          </tr>
+        </thead>
+        <tbody id="invoice-table" class="text-center"></tbody>
+      </table>
+    </div>
+    <h3 id="total" class="text-right font-bold mt-2">المجموع الكلي: 0</h3>
+    <button onclick="printInvoice()" class="bg-blue-600 hover:bg-blue-700 text-white p-2 rounded w-full mt-3">طباعة الفاتورة</button>
+  </div>
+
+</div>
+
+<script>
+let medicines = JSON.parse(localStorage.getItem('medicines')) || [];
+let editingIndex = -1;
+
+function saveData(){ localStorage.setItem('medicines', JSON.stringify(medicines)); }
+
+function addOrUpdateMedicine(){
+  const name = document.getElementById('med-name').value.trim();
+  const price = parseFloat(document.getElementById('med-price').value);
+  const qty = parseInt(document.getElementById('med-qty').value);
+  const exp = document.getElementById('med-exp').value;
+  if(!name || !price || !qty || !exp) return alert('اكمل جميع الحقول');
+
+  const med = {name, price, qty, exp};
+  if(editingIndex>=0){ medicines[editingIndex]=med; editingIndex=-1; }
+  else{ medicines.push(med); }
+
+  saveData(); renderMedicines(); clearForm();
+}
+
+function clearForm(){
+  document.getElementById('med-name').value='';
+  document.getElementById('med-price').value='';
+  document.getElementById('med-qty').value='';
+  document.getElementById('med-exp').value='';
+}
+
+function renderMedicines(){
+  const tbody = document.getElementById('med-table');
+  const select = document.getElementById('sell-select');
+  tbody.innerHTML=''; select.innerHTML='';
+  const today = new Date().toISOString().split('T')[0];
+  medicines.forEach((med,index)=>{
+    const expiredClass = med.exp<today ? 'bg-red-100' : '';
+    tbody.innerHTML+=`<tr class="${expiredClass}">
+      <td class="border p-2">${med.name}</td>
+      <td class="border p-2">${med.price}</td>
+      <td class="border p-2">${med.qty}</td>
+      <td class="border p-2">${med.exp}</td>
+      <td class="border p-2">
+        <button class="bg-blue-500 hover:bg-blue-600 text-white p-1 rounded mr-1" onclick="editMedicine(${index})">تعديل</button>
+        <button class="bg-red-500 hover:bg-red-600 text-white p-1 rounded" onclick="deleteMedicine(${index})">حذف</button>
+      </td>
+    </tr>`;
+    select.innerHTML+=`<option value="${index}">${med.name}</option>`;
+  });
+}
+
+function editMedicine(index){
+  const med = medicines[index];
+  document.getElementById('med-name').value=med.name;
+  document.getElementById('med-price').value=med.price;
+  document.getElementById('med-qty').value=med.qty;
+  document.getElementById('med-exp').value=med.exp;
+  editingIndex = index;
+}
+
+function deleteMedicine(index){ medicines.splice(index,1); saveData(); renderMedicines(); }
+
+function filterMedicines(){
+  const filter = document.getElementById('med-search').value.toLowerCase();
+  document.querySelectorAll('#med-table tbody tr').forEach(tr=>{
+    tr.style.display = tr.cells[0].innerText.toLowerCase().includes(filter)?'':'none';
+  });
+}
+
+function sellMedicine(){
+  const sel = document.getElementById('sell-select');
+  const qty = parseInt(document.getElementById('sell-qty').value);
+  const medIndex = parseInt(sel.value);
+  if(!qty || qty<=0) return alert('ادخل كمية صحيحة');
+  if(qty>medicines[medIndex].qty) return alert('الكمية غير كافية');
+
+  medicines[medIndex].qty -= qty;
+  saveData(); renderMedicines();
+
+  const tbody = document.getElementById('invoice-table');
+  const subtotal = medicines[medIndex].price*qty;
+  tbody.innerHTML += `<tr>
+    <td class="border p-2">${medicines[medIndex].name}</td>
+    <td class="border p-2">${medicines[medIndex].price}</td>
+    <td class="border p-2">${qty}</td>
+    <td class="border p-2">${subtotal}</td>
+  </tr>`;
+
+  let total = 0;
+  document.querySelectorAll('#invoice-table tbody tr').forEach(tr=>{
+    total += parseFloat(tr.cells[3].innerText);
+  });
+  document.getElementById('total').innerText=`المجموع الكلي: ${total}`;
+  document.getElementById('sell-qty').value='';
+}
+
+function printInvoice(){
+  const printContent = document.getElementById('invoice-table').outerHTML + document.getElementById('total').outerHTML;
+  const w = window.open();
+  w.document.write('<html><head><title>الفاتورة</title></head><body>'+printContent+'</body></html>');
+  w.document.close(); w.print();
+}
+
+renderMedicines();
+</script>
+
+</body>
+</html>
